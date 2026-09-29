@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title data-lang-key="title"></title>
     <link rel="stylesheet" href="./assets/css/style.css" />
-    <link rel="stylesheet" href="./fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="./assets/fontawesome/css/fontawesome.min.css" />
+    <link rel="stylesheet" href="./assets/fontawesome/css/solid.min.css" />
   </head>
   <style>
     .page-title {
@@ -546,12 +547,11 @@
       </div>
     </div>
 
-    <link rel="stylesheet" href="./fontawesome/css/all.min.css" />
-    <script src="./assets/js/data.js"></script>
+    <script src="./assets/js/data.js" data-cfasync="false"></script>
 
-    <script src="./assets/js/app.js"></script>
-    <script src="./assets/js/djp.js"></script>
-    <script>
+    <script src="./assets/js/app.js" data-cfasync="false"></script>
+    <script src="./assets/js/djp.js" data-cfasync="false"></script>
+    <script data-cfasync="false">
       document.addEventListener("DOMContentLoaded", () => {
         const clickBtn = document.querySelector(".click");
         const pageTitle = document.querySelector(".page-title");
@@ -598,7 +598,7 @@
       });
     </script>
 
-    <script>
+    <script data-cfasync="false">
       // click sound effect for the video start button
       const videoPlayClickSound = new Audio("./assets/audio/5.mp3");
 

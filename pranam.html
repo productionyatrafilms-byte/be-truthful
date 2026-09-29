@@ -8,7 +8,11 @@
 
     <link
       rel="stylesheet"
-      href="./fontawesome/css/all.min.css"
+      href="./assets/fontawesome/css/fontawesome.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="./assets/fontawesome/css/solid.min.css"
     />
     <link rel="stylesheet" href="./assets/css/style.css" />
 
@@ -147,11 +151,11 @@
     <audio id="topicAudio" preload="auto">
       <source src="./assets/audio/topic.mp3" type="audio/mpeg" />
     </audio>
-    <script src="./assets/js/data.js"></script>
+    <script src="./assets/js/data.js" data-cfasync="false"></script>
 
-    <script src="./assets/js/app.js"></script>
-     <script src="./assets/js/djp.js"></script>
-    <script>
+    <script src="./assets/js/app.js" data-cfasync="false"></script>
+     <script src="./assets/js/djp.js" data-cfasync="false"></script>
+    <script data-cfasync="false">
       window.addEventListener("load", () => {
         const pranamAudio = document.getElementById("pranamAudio");
         const popAudio = document.getElementById("popAudio");
