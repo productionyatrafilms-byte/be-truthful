@@ -496,12 +496,12 @@
 
             <div class="swiper-wrapper">
               <div class="swiper-slide">
-                <video muted playsinline preload="metadata" loop>
+                <video muted playsinline preload="auto" loop>
                   <source src="./assets/videos/11.mp4" type="video/mp4" />
                 </video>
               </div>
               <div class="swiper-slide">
-                <video muted playsinline preload="metadata" loop>
+                <video muted playsinline preload="none" loop>
                   <source src="./assets/videos/10.mp4" type="video/mp4" />
                 </video>
               </div>
@@ -588,7 +588,7 @@
           <video
             class="popup-video"
             src="./assets/videos/video.mp4"
-            preload="metadata"
+            preload="none"
             controlsList="nodownload noplaybackrate"
             disablePictureInPicture
           ></video>
@@ -650,7 +650,6 @@
     <script src="./assets/js/app.js" data-cfasync="false"></script>
     <!-- Add these script files before closing </body> -->
     <script src="./assets/js/swiper-bundle.min.js" data-cfasync="false"></script>
-    <script src="./assets/js/djp.js" data-cfasync="false"></script>
 
     <script data-cfasync="false">
       const prevBtn = document.querySelector(".swiper-ctrl-prev");
@@ -666,8 +665,8 @@
          Remove a line here to hide the button on that slide.
       ------------------------------------------------------------- */
       const SLIDE_POPUP_VIDEOS = {
-        0: "./assets/videos/झूठे बच्चे (The Little Liar).webm",
-        1: "./assets/videos/honesty story.webm",
+        0: "./assets/videos/the-little-liar.webm",
+        1: "./assets/videos/honesty-story.webm",
       };
 
       // ---- Sound effect setup ----
@@ -738,6 +737,7 @@
         document.querySelectorAll(".video-swiper video").forEach((video) => {
           video.pause();
           video.currentTime = 0;
+          video.preload = "none";
         });
       }
 
@@ -746,6 +746,7 @@
           ".video-swiper .swiper-slide-active video",
         );
         if (activeSlide) {
+          activeSlide.preload = "auto";
           activeSlide.play().catch(() => {});
         }
       }

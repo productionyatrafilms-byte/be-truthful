@@ -496,45 +496,35 @@
 
             <div class="swiper-wrapper">
               <div class="swiper-slide">
-                <video muted playsinline preload="metadata" loop>
+                <video muted playsinline preload="auto" loop>
                   <source src="./assets/videos/12.mp4" type="video/mp4" />
                 </video>
               </div>
               <div class="swiper-slide">
-                <video muted playsinline preload="metadata" loop>
+                <video muted playsinline preload="none" loop>
                   <source src="./assets/videos/13.mp4" type="video/mp4" />
                 </video>
               </div>
               <div class="swiper-slide">
-                <video muted playsinline preload="metadata" loop>
+                <video muted playsinline preload="none" loop>
                   <source src="./assets/videos/14.mp4" type="video/mp4" />
                 </video>
               </div>
               <div class="swiper-slide">
-                <video muted playsinline preload="metadata" loop>
+                <video muted playsinline preload="none" loop>
                   <source src="./assets/videos/15.mp4" type="video/mp4" />
                 </video>
               </div>
               <div class="swiper-slide">
-                <video muted playsinline preload="metadata" loop>
+                <video muted playsinline preload="none" loop>
                   <source src="./assets/videos/16.mp4" type="video/mp4" />
                 </video>
               </div>
               <div class="swiper-slide">
-                <video muted playsinline preload="metadata" loop>
+                <video muted playsinline preload="none" loop>
                   <source src="./assets/videos/17.mp4" type="video/mp4" />
                 </video>
               </div>
-              <!-- <div class="swiper-slide">
-                <video muted playsinline preload="metadata">
-                  <source src="./assets/videos/18.mp4" type="video/mp4" />
-                </video>
-              </div>
-              <div class="swiper-slide">
-                <video muted playsinline preload="metadata">
-                  <source src="./assets/videos/19.mp4" type="video/mp4" />
-                </video>
-              </div> -->
             </div>
           </div>
 
@@ -635,8 +625,8 @@
         <div class="popup-video-frame">
           <video
             class="popup-video"
-            src="./assets/videos/honesty of children.webm"
-            preload="metadata"
+            src="./assets/videos/honesty-of-children.webm"
+            preload="none"
             controlsList="nodownload noplaybackrate"
             disablePictureInPicture
           ></video>
@@ -698,7 +688,6 @@
     <script src="./assets/js/app.js" data-cfasync="false"></script>
     <!-- Add these script files before closing </body> -->
     <script src="./assets/js/swiper-bundle.min.js" data-cfasync="false"></script>
-    <script src="./assets/js/djp.js" data-cfasync="false"></script>
 
     <script data-cfasync="false">
       const prevBtn = document.querySelector(".swiper-ctrl-prev");
@@ -777,6 +766,7 @@
         document.querySelectorAll(".video-swiper video").forEach((video) => {
           video.pause();
           video.currentTime = 0;
+          video.preload = "none";
         });
       }
 
@@ -785,6 +775,7 @@
           ".video-swiper .swiper-slide-active video",
         );
         if (activeSlide) {
+          activeSlide.preload = "auto";
           activeSlide.play().catch(() => {});
         }
       }

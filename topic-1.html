@@ -88,7 +88,7 @@
           </div>
             <div class="swiper-wrapper">
               <div class="swiper-slide">
-                <video muted playsinline preload="metadata" autoplay loop>
+                <video muted playsinline preload="auto" autoplay loop>
                   <source src="./assets/videos/1.mp4" type="video/mp4" />
                 </video>
               </div>
@@ -151,7 +151,6 @@
     <script src="./assets/js/data.js" data-cfasync="false"></script>
 
     <script src="./assets/js/app.js" data-cfasync="false"></script>
- <script src="./assets/js/djp.js" data-cfasync="false"></script>
     <script src="./assets/js/swiper-bundle.min.js" data-cfasync="false"></script>
 
     <script data-cfasync="false">
@@ -227,6 +226,7 @@
         document.querySelectorAll(".video-swiper video").forEach((video) => {
           video.pause();
           video.currentTime = 0;
+          video.preload = "none";
         });
       }
 
@@ -235,6 +235,7 @@
           ".video-swiper .swiper-slide-active video",
         );
         if (activeSlide) {
+          activeSlide.preload = "auto";
           activeSlide.play().catch(() => {});
         }
       }
