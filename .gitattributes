@@ -1,3 +1,5 @@
 assets/videos/*.mp4 filter=lfs diff=lfs merge=lfs -text
 assets/videos/*.webm filter=lfs diff=lfs merge=lfs -text
 assets/audio/*.mp3 filter=lfs diff=lfs merge=lfs -text
+# pushed as a normal file: the LFS budget is used up
+assets/videos/Humsathya.webm -filter -diff -merge -text
